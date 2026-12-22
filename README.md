@@ -7,7 +7,7 @@
   <p>
     <a href="https://github.com/bryggers/klap-homeassistant/actions/workflows/hacs.yaml"><img alt="HACS validation" src="https://github.com/bryggers/klap-homeassistant/actions/workflows/hacs.yaml/badge.svg"></a>
     <a href="https://github.com/bryggers/klap-homeassistant/actions/workflows/hassfest.yaml"><img alt="hassfest" src="https://github.com/bryggers/klap-homeassistant/actions/workflows/hassfest.yaml/badge.svg"></a>
-    <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
+    <a href="LICENSE"><img alt="License: AGPL-3.0-or-later" src="https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg"></a>
   </p>
 </div>
 
@@ -309,4 +309,4 @@ installiert hat, muss nichts tun.
 
 ## License
 
-[MIT](LICENSE) — do what you like with it.
+AGPL-3.0-or-later, see [LICENSE](LICENSE). Versions up to 1.2.2 were released under the MIT license.

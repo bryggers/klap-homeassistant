@@ -30,8 +30,6 @@ from .const import (
     DOMAIN,
 )
 
-DEFAULT_HOST = "10.50.0.164"
-
 
 class FluepdotConfigFlow(ConfigFlow, domain=DOMAIN):
     """Einrichtung ueber die Oberflaeche."""
@@ -65,8 +63,9 @@ class FluepdotConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema(
-                {vol.Required(CONF_HOST, default=DEFAULT_HOST): str}
+            # Nach einem Fehler steht die eingegebene Adresse wieder im Feld.
+            data_schema=self.add_suggested_values_to_schema(
+                vol.Schema({vol.Required(CONF_HOST): str}), user_input
             ),
             errors=errors,
         )

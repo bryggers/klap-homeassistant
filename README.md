@@ -31,9 +31,9 @@ and raw frames on it.
 
 Three names turn up here:
 
-- **Klap** is Danish for *flap*. It is the name of this project, and of a small web app I use to put
-  messages and drawings on the display from my phone. The app writes through this integration. It
-  isn't public yet, and you don't need it.
+- **Klap** is Danish for *flap*. It is the name of this project, and of [a small web app](https://github.com/bryggers/klap)
+  I use to put messages and drawings on the display from my phone. The app writes through this
+  integration, but the integration works without it.
 - **fluepdot** is the firmware on the display's controller board. This integration talks to it, so
   its domain is `fluepdot` and all its actions start with `fluepdot.`.
 - **Flipdot (fluepdot)** is what the integration is called inside Home Assistant.
@@ -299,9 +299,9 @@ Vor Home Assistant 2026.11 geht das über HACS, als benutzerdefiniertes Reposito
 die Adresse der Tafel eingeben. Die Größe liest Home Assistant selbst aus. Die Tafel kennt keine
 Anmeldung, sie gehört also in ein Netz, dem du vertraust.
 
-**Namen:** *Klap* ist dänisch für Klappe. So heißen dieses Projekt und eine kleine Web-App, mit der
-ich vom Handy aus auf die Tafel schreibe. Sie geht den Weg über diese Integration, ist aber noch
-nicht veröffentlicht und wird nicht gebraucht. `fluepdot` heißt die Firmware der Tafel, deshalb
+**Namen:** *Klap* ist dänisch für Klappe. So heißen dieses Projekt und
+[eine kleine Web-App](https://github.com/bryggers/klap), mit der ich vom Handy aus auf die Tafel
+schreibe. Sie geht den Weg über diese Integration, die Integration braucht sie aber nicht. `fluepdot` heißt die Firmware der Tafel, deshalb
 beginnen alle Aktionen mit `fluepdot.`.
 
 **Umzug:** Bis Dezember 2026 hieß dieses Repository `Subnet-Zero/fluepdot-ha`. Wer es von dort

@@ -1,7 +1,7 @@
 name: Release
 
 # Veroeffentlicht die Version aus manifest.json als GitHub-Release - daran
-# erkennt HACS das Update. Ausloeser: ein Tag wie v1.2.0 oder ein manueller
+# erkennt der Marketplace das Update. Ausloeser: ein Tag wie v1.2.0 oder ein manueller
 # Start (dann legt der Workflow den Tag auf dem aktuellen Commit selbst an).
 # Titel und Text kommen aus .github/release-notes/<tag>.md (erste Zeile =
 # Titel).
@@ -19,7 +19,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Version bestimmen
         run: |

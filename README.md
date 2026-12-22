@@ -5,7 +5,7 @@
   <p><strong>Flip-dot displays with the <a href="https://github.com/Fluepke/fluepdot">fluepdot</a> firmware, as a full Home Assistant integration</strong></p>
 
   <p>
-    <a href="https://github.com/bryggers/klap-homeassistant/actions/workflows/hacs.yaml"><img alt="HACS validation" src="https://github.com/bryggers/klap-homeassistant/actions/workflows/hacs.yaml/badge.svg"></a>
+    <a href="https://github.com/bryggers/klap-homeassistant/actions/workflows/marketplace.yaml"><img alt="Marketplace validation" src="https://github.com/bryggers/klap-homeassistant/actions/workflows/marketplace.yaml/badge.svg"></a>
     <a href="https://github.com/bryggers/klap-homeassistant/actions/workflows/hassfest.yaml"><img alt="hassfest" src="https://github.com/bryggers/klap-homeassistant/actions/workflows/hassfest.yaml/badge.svg"></a>
     <a href="LICENSE"><img alt="License: AGPL-3.0-or-later" src="https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg"></a>
   </p>
@@ -81,16 +81,9 @@ Or without the button:
    you to connect GitHub first if you haven't done that yet.
 3. Open **Flipdot (fluepdot)** in the list and install it.
 
-### With HACS (older versions)
+### By hand (any version)
 
-1. HACS → the **⋮** menu (top right) → **Custom repositories**.
-2. Repository: `https://github.com/bryggers/klap-homeassistant`, category: **Integration**.
-3. Find **Flipdot (fluepdot)** in HACS and install it.
-4. Restart Home Assistant.
-
-### Manually
-
-Copy `custom_components/fluepdot` from this repository into your Home Assistant `config/custom_components/` folder, then restart Home Assistant.
+Copy `custom_components/fluepdot` into the folder `custom_components` of your Home Assistant configuration, then restart Home Assistant.
 
 ## Setup
 
@@ -292,8 +285,8 @@ Tafel, Vorrang für wichtige Meldungen und eine Ruhezeit, in der nichts klappert
 
 **Installieren:** Unter **Einstellungen > Marketplace** auf **Über Link hinzufügen** tippen,
 `https://github.com/bryggers/klap-homeassistant` eintragen und **Flipdot (fluepdot)** installieren.
-Vor Home Assistant 2026.11 geht das über HACS, als benutzerdefiniertes Repository der Kategorie
-„Integration“, und Home Assistant muss danach einmal neu starten.
+Vor Home Assistant 2026.11 den Ordner `custom_components/fluepdot` von Hand nach `custom_components`
+kopieren und Home Assistant einmal neu starten.
 
 **Einrichten:** Unter **Einstellungen > Geräte & Dienste** die Integration **Flipdot** hinzufügen und
 die Adresse der Tafel eingeben. Die Größe liest Home Assistant selbst aus. Die Tafel kennt keine

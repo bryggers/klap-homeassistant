@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/bryggers/klap-homeassistant/main/docs/symbol.svg" width="88" alt="Klap for Home Assistant">
+  <img src="https://raw.githubusercontent.com/Subnet-Zero/klap-homeassistant/main/docs/symbol.svg" width="88" alt="Klap for Home Assistant">
 </p>
 
 <h1 align="center">Klap for Home Assistant</h1>
 
 This integration makes a flip-dot display with the firmware [fluepdot](https://github.com/Fluepke/fluepdot) a device in Home Assistant. That is the clattering kind of panel that used to sit above bus doors.
 
-*Klap* is Danish for *flap*. [Klap](https://github.com/bryggers/klap) is also a small web app that puts messages and drawings on the display from a phone. It writes through this integration, but the integration works without it. Inside Home Assistant it is called **Flipdot (fluepdot)**, and all its actions start with `fluepdot.`, after the firmware.
+*Klap* is Danish for *flap*. [Klap](https://github.com/Subnet-Zero/klap) is also a small web app that puts messages and drawings on the display from a phone. It writes through this integration, but the integration works without it. Inside Home Assistant it is called **Flipdot (fluepdot)**, and all its actions start with `fluepdot.`, after the firmware.
 
 [Deutsche Kurzfassung](#deutsch)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/bryggers/klap-homeassistant/main/docs/preview.png" width="500" alt="Live picture of the display in Home Assistant"><br>
+  <img src="https://raw.githubusercontent.com/Subnet-Zero/klap-homeassistant/main/docs/preview.png" width="500" alt="Live picture of the display in Home Assistant"><br>
   <sub>What is on the display right now, as an image entity.</sub>
 </p>
 
@@ -34,12 +34,12 @@ This integration makes a flip-dot display with the firmware [fluepdot](https://g
 
 ### With the Marketplace
 
-[![Open this integration in the Marketplace of your Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bryggers&repository=klap-homeassistant&category=integration)
+[![Open this integration in the Marketplace of your Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Subnet-Zero&repository=klap-homeassistant&category=integration)
 
 Or without the button:
 
 1. Go to **Settings > Marketplace** and select **Add from link**.
-2. Enter `https://github.com/bryggers/klap-homeassistant` and select **Add**. The Marketplace asks you to connect GitHub first if you haven't done that yet.
+2. Enter `https://github.com/Subnet-Zero/klap-homeassistant` and select **Add**. The Marketplace asks you to connect GitHub first if you haven't done that yet.
 3. Open **Flipdot (fluepdot)** in the list and install it.
 
 ### By hand
@@ -116,7 +116,7 @@ The number sits in a box on the left, which is an `outline`, `filled`, or `none`
 ### Water
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/bryggers/klap-homeassistant/main/docs/fluid.gif" width="575" alt="A dam breaks on a display with 115 by 16 dots">
+  <img src="https://raw.githubusercontent.com/Subnet-Zero/klap-homeassistant/main/docs/fluid.gif" width="575" alt="A dam breaks on a display with 115 by 16 dots">
 </p>
 
 | Simulation | What happens |
@@ -188,7 +188,7 @@ Delete the entry under **Settings > Devices & services > Flipdot (fluepdot)**. T
 
 ## How this came to be
 
-I had this integration written almost entirely by an AI, Claude Code, for my own display at home. I described what I wanted, reviewed the result, and tested it on the real hardware, where it runs every day. If it does not work with yours, please [open an issue](https://github.com/bryggers/klap-homeassistant/issues). There is no support contract behind this, and pull requests are welcome.
+I had this integration written almost entirely by an AI, Claude Code, for my own display at home. I described what I wanted, reviewed the result, and tested it on the real hardware, where it runs every day. If it does not work with yours, please [open an issue](https://github.com/Subnet-Zero/klap-homeassistant/issues). There is no support contract behind this, and pull requests are welcome.
 
 Until December 2026, this repository was called `Subnet-Zero/fluepdot-ha`. If you installed it from there, you don't have to do anything.
 
@@ -205,11 +205,11 @@ python3 scripts/preview_fluid.py --sim dam_break
 
 Diese Integration macht aus einer Flipdot-Tafel mit der Firmware [fluepdot](https://github.com/Fluepke/fluepdot) ein Gerät in Home Assistant, mit deutscher Oberfläche. Sie zeigt Text, Laufschrift, Zielanzeigen wie im Bus, Symbole, Balken und Wasser. Dazu kommen ein Live-Bild der Tafel, Vorrang für wichtige Meldungen und eine Ruhezeit, in der nichts klappert.
 
-**Einrichten:** Unter **Einstellungen > Marketplace** auf **Über Link hinzufügen** tippen, `https://github.com/bryggers/klap-homeassistant` eintragen und **Flipdot (fluepdot)** installieren. Vor Home Assistant 2026.11 den Ordner `custom_components/fluepdot` von Hand nach `custom_components` kopieren und Home Assistant neu starten. Dann unter **Einstellungen > Geräte & Dienste** die Integration **Flipdot (fluepdot)** hinzufügen und die Adresse der Tafel eingeben. Sie kennt keine Anmeldung, gehört also in ein Netz, dem du vertraust.
+**Einrichten:** Unter **Einstellungen > Marketplace** auf **Über Link hinzufügen** tippen, `https://github.com/Subnet-Zero/klap-homeassistant` eintragen und **Flipdot (fluepdot)** installieren. Vor Home Assistant 2026.11 den Ordner `custom_components/fluepdot` von Hand nach `custom_components` kopieren und Home Assistant neu starten. Dann unter **Einstellungen > Geräte & Dienste** die Integration **Flipdot (fluepdot)** hinzufügen und die Adresse der Tafel eingeben. Sie kennt keine Anmeldung, gehört also in ein Netz, dem du vertraust.
 
 **Seiten:** Was die Tafel zeigt, wenn sonst nichts ansteht, steht in `fluepdot_pages.yaml`. An ist nur das Datum, Beispiele für Wetter, Abfuhr oder den nächsten Bus liegen bereit.
 
-**Namen:** *Klap* ist Dänisch und heißt Klappe. So heißt auch [die App](https://github.com/bryggers/klap), mit der man vom Handy aus auf die Tafel schreibt. Sie geht den Weg über diese Integration, die Integration braucht sie aber nicht. Die Aktionen heißen nach der Firmware `fluepdot.`
+**Namen:** *Klap* ist Dänisch und heißt Klappe. So heißt auch [die App](https://github.com/Subnet-Zero/klap), mit der man vom Handy aus auf die Tafel schreibt. Sie geht den Weg über diese Integration, die Integration braucht sie aber nicht. Die Aktionen heißen nach der Firmware `fluepdot.`
 
 ## License
 

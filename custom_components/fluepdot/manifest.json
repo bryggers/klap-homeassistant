@@ -3,10 +3,10 @@
   "name": "Flipdot (fluepdot)",
   "codeowners": ["@Subnet-Zero"],
   "config_flow": true,
-  "documentation": "https://github.com/bryggers/klap-homeassistant",
+  "documentation": "https://github.com/Subnet-Zero/klap-homeassistant",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/bryggers/klap-homeassistant/issues",
+  "issue_tracker": "https://github.com/Subnet-Zero/klap-homeassistant/issues",
   "requirements": [],
   "version": "1.2.2"
 }

@@ -1,30 +1,47 @@
 <div align="center">
-  <img src="custom_components/fluepdot/brand/logo.png" alt="fluepdot logo" width="220">
+  <img src="docs/symbol.svg" alt="Klap symbol" width="88">
 
-  <h1>Flipdot for Home Assistant</h1>
-  <p><strong>A full Home Assistant integration for <a href="https://github.com/Fluepke/fluepdot">fluepdot</a> flip-dot displays</strong></p>
+  <h1>Klap for Home Assistant</h1>
+  <p><strong>Flip-dot displays with the <a href="https://github.com/Fluepke/fluepdot">fluepdot</a> firmware, as a full Home Assistant integration</strong></p>
 
   <p>
-    <a href="https://github.com/hacs/integration"><img alt="HACS Custom" src="https://img.shields.io/badge/HACS-Custom-orange.svg"></a>
-    <a href="https://github.com/Subnet-Zero/fluepdot-ha/actions/workflows/hacs.yaml"><img alt="HACS validation" src="https://github.com/Subnet-Zero/fluepdot-ha/actions/workflows/hacs.yaml/badge.svg"></a>
-    <a href="https://github.com/Subnet-Zero/fluepdot-ha/actions/workflows/hassfest.yaml"><img alt="hassfest" src="https://github.com/Subnet-Zero/fluepdot-ha/actions/workflows/hassfest.yaml/badge.svg"></a>
+    <a href="https://github.com/bryggers/klap-homeassistant/actions/workflows/hacs.yaml"><img alt="HACS validation" src="https://github.com/bryggers/klap-homeassistant/actions/workflows/hacs.yaml/badge.svg"></a>
+    <a href="https://github.com/bryggers/klap-homeassistant/actions/workflows/hassfest.yaml"><img alt="hassfest" src="https://github.com/bryggers/klap-homeassistant/actions/workflows/hassfest.yaml/badge.svg"></a>
     <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
   </p>
 </div>
 
 ---
 
-`fluepdot` hangs a real, mechanical [flip-dot display](https://github.com/Fluepke/fluepdot) — the
+This integration hangs a real, mechanical [flip-dot display](https://github.com/Fluepke/fluepdot) — the
 kind of clattering dot-matrix panel that used to sit above bus doors — directly off Home
 Assistant. Not "one switch that sends a string": a device, entities, live preview, a priority
 queue, quiet hours, and fifteen actions to draw text, bars, icons, marquees, destination signs, water
 and raw frames on it.
 
+[Deutsche Kurzfassung](#deutsch)
+
 <div align="center">
-  <img src="docs/preview.png" alt="Live preview of the fluepdot device inside Home Assistant" width="500">
+  <img src="docs/preview.png" alt="Live preview of the display inside Home Assistant" width="500">
   <br>
   <sub>The <code>image.flipdot_preview</code> entity mirrors whatever is physically flipped on the board right now.</sub>
 </div>
+
+## Klap, fluepdot, Flipdot
+
+Three names turn up here:
+
+- **Klap** is Danish for *flap*. It is the name of this project, and of a small web app I use to put
+  messages and drawings on the display from my phone. The app writes through this integration. It
+  isn't public yet, and you don't need it.
+- **fluepdot** is the firmware on the display's controller board. This integration talks to it, so
+  its domain is `fluepdot` and all its actions start with `fluepdot.`.
+- **Flipdot (fluepdot)** is what the integration is called inside Home Assistant.
+
+> [!NOTE]
+> Until December 2026 this repository was called `Subnet-Zero/fluepdot-ha`. If you installed it from
+> there, you don't have to do anything: the old address redirects here, updates keep coming, and
+> entities, actions and settings stay as they are.
 
 ## Before you read on: how this came to be
 
@@ -33,10 +50,9 @@ flip-dot display at home. I described what I wanted, reviewed the result, tested
 real hardware, and pushed it. I'm not a Home Assistant integration developer, and I won't
 pretend otherwise.
 
-It works well for me — the whole thing has been exercised live against a real fluepboard,
-including the priority queue, quiet hours, font extraction and the render pipeline. If it's
-useful to you too, great, help yourself. If you find a bug or it doesn't work with your setup,
-please [open an issue](https://github.com/Subnet-Zero/fluepdot-ha/issues) — I'll look at it when
+It works well for me — it runs every day against a real fluepboard, including the priority queue,
+quiet hours and the render pipeline. If it's useful to you too, great, help yourself. If you find a bug or it doesn't work with your setup,
+please [open an issue](https://github.com/bryggers/klap-homeassistant/issues) — I'll look at it when
 I can, but there's no support contract behind this, and pull requests are very welcome if you'd
 rather fix it yourself.
 
@@ -48,16 +64,27 @@ rather fix it yourself.
   firmware's built-in HTTP API — it does not replace or modify the firmware.
 - The board reachable over HTTP from your Home Assistant instance (same LAN/VLAN). The firmware
   has **no authentication**, so keep it on a network segment you trust.
-- Home Assistant **2024.6** or newer. Developed and tested against 2026.8.
+- Home Assistant **2024.6** or newer. Developed and tested against 2026.12.
 
 ## Installation
 
-### Via HACS (recommended)
+This integration isn't in the community catalog, so you add it by its address.
 
-This integration isn't in the default HACS catalog, so add it as a custom repository:
+### With the Marketplace (Home Assistant 2026.11 or newer)
+
+[![Open this integration in the Marketplace of your Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bryggers&repository=klap-homeassistant&category=integration)
+
+Or without the button:
+
+1. Go to **Settings → Marketplace** and select **Add from link**.
+2. Enter `https://github.com/bryggers/klap-homeassistant` and select **Add**. The Marketplace asks
+   you to connect GitHub first if you haven't done that yet.
+3. Open **Flipdot (fluepdot)** in the list and install it.
+
+### With HACS (older versions)
 
 1. HACS → the **⋮** menu (top right) → **Custom repositories**.
-2. Repository: `https://github.com/Subnet-Zero/fluepdot-ha`, category: **Integration**.
+2. Repository: `https://github.com/bryggers/klap-homeassistant`, category: **Integration**.
 3. Find **Flipdot (fluepdot)** in HACS and install it.
 4. Restart Home Assistant.
 
@@ -68,7 +95,7 @@ Copy `custom_components/fluepdot` from this repository into your Home Assistant 
 ## Setup
 
 **Settings → Devices & Services → Add Integration → "Flipdot"**, then enter the board's host or
-IP address (e.g. `10.0.0.164`). Home Assistant confirms the connection by reading the current
+IP address (e.g. `192.168.1.50`). Home Assistant confirms the connection by reading the current
 framebuffer, which also tells it the display's actual size — nothing to configure by hand.
 
 ## What you get
@@ -92,6 +119,9 @@ One device, 26 entities:
 | `binary_sensor.flipdot_online` / `binary_sensor.flipdot_foreign_content` / `binary_sensor.flipdot_quiet_hours` | Connectivity · someone else wrote to the board · quiet hours active |
 | `button.flipdot_clear` / `button.flipdot_date` / `button.flipdot_test_pattern` / `button.flipdot_invert` / `button.flipdot_exercise_pixels` | One-shot actions, including a pixel-exercise routine against stuck dots |
 | `notify.flipdot_notification` | The board as a regular notification target (`notify.send_message`) |
+
+Home Assistant builds the entity IDs from the names in its own language. On a German system
+`sensor.flipdot_content` is called `sensor.flipdot_inhalt`, for example.
 
 ### Actions
 
@@ -252,6 +282,30 @@ everything that happened overnight.
 Issues and pull requests are welcome — for a bug report, the board's firmware version and
 whatever's in `sensor.flipdot_content`'s attributes at the time usually helps. This project doesn't
 come with a roadmap; it does what my own display needed.
+
+## Deutsch
+
+Diese Integration macht aus einer Flipdot-Tafel mit der Firmware [fluepdot](https://github.com/Fluepke/fluepdot)
+ein vollwertiges Gerät in Home Assistant, mit deutscher Oberfläche. Sie zeigt Text, Laufschrift,
+Zielanzeigen wie im Bus, Symbole, Balken und Wassersimulationen. Dazu gibt es ein Live-Bild der
+Tafel, Vorrang für wichtige Meldungen und eine Ruhezeit, in der nichts klappert.
+
+**Installieren:** Unter **Einstellungen > Marketplace** auf **Über Link hinzufügen** tippen,
+`https://github.com/bryggers/klap-homeassistant` eintragen und **Flipdot (fluepdot)** installieren.
+Vor Home Assistant 2026.11 geht das über HACS, als benutzerdefiniertes Repository der Kategorie
+„Integration“, und Home Assistant muss danach einmal neu starten.
+
+**Einrichten:** Unter **Einstellungen > Geräte & Dienste** die Integration **Flipdot** hinzufügen und
+die Adresse der Tafel eingeben. Die Größe liest Home Assistant selbst aus. Die Tafel kennt keine
+Anmeldung, sie gehört also in ein Netz, dem du vertraust.
+
+**Namen:** *Klap* ist dänisch für Klappe. So heißen dieses Projekt und eine kleine Web-App, mit der
+ich vom Handy aus auf die Tafel schreibe. Sie geht den Weg über diese Integration, ist aber noch
+nicht veröffentlicht und wird nicht gebraucht. `fluepdot` heißt die Firmware der Tafel, deshalb
+beginnen alle Aktionen mit `fluepdot.`.
+
+**Umzug:** Bis Dezember 2026 hieß dieses Repository `Subnet-Zero/fluepdot-ha`. Wer es von dort
+installiert hat, muss nichts tun.
 
 ## License
 

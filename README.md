@@ -1,144 +1,106 @@
-<div align="center">
-  <img src="docs/symbol.svg" alt="Klap symbol" width="88">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bryggers/klap-homeassistant/main/docs/symbol.svg" width="88" alt="Klap for Home Assistant">
+</p>
 
-  <h1>Klap for Home Assistant</h1>
-  <p><strong>Flip-dot displays with the <a href="https://github.com/Fluepke/fluepdot">fluepdot</a> firmware, as a full Home Assistant integration</strong></p>
+<h1 align="center">Klap for Home Assistant</h1>
 
-  <p>
-    <a href="https://github.com/bryggers/klap-homeassistant/actions/workflows/marketplace.yaml"><img alt="Marketplace validation" src="https://github.com/bryggers/klap-homeassistant/actions/workflows/marketplace.yaml/badge.svg"></a>
-    <a href="https://github.com/bryggers/klap-homeassistant/actions/workflows/hassfest.yaml"><img alt="hassfest" src="https://github.com/bryggers/klap-homeassistant/actions/workflows/hassfest.yaml/badge.svg"></a>
-    <a href="LICENSE"><img alt="License: AGPL-3.0-or-later" src="https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg"></a>
-  </p>
-</div>
+This integration makes a flip-dot display with the firmware [fluepdot](https://github.com/Fluepke/fluepdot) a device in Home Assistant. That is the clattering kind of panel that used to sit above bus doors.
 
----
-
-This integration hangs a real, mechanical [flip-dot display](https://github.com/Fluepke/fluepdot) — the
-kind of clattering dot-matrix panel that used to sit above bus doors — directly off Home
-Assistant. Not "one switch that sends a string": a device, entities, live preview, a priority
-queue, quiet hours, and fifteen actions to draw text, bars, icons, marquees, destination signs, water
-and raw frames on it.
+*Klap* is Danish for *flap*. [Klap](https://github.com/bryggers/klap) is also a small web app that puts messages and drawings on the display from a phone. It writes through this integration, but the integration works without it. Inside Home Assistant it is called **Flipdot (fluepdot)**, and all its actions start with `fluepdot.`, after the firmware.
 
 [Deutsche Kurzfassung](#deutsch)
 
-<div align="center">
-  <img src="docs/preview.png" alt="Live preview of the display inside Home Assistant" width="500">
-  <br>
-  <sub>The <code>image.flipdot_preview</code> entity mirrors whatever is physically flipped on the board right now.</sub>
-</div>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bryggers/klap-homeassistant/main/docs/preview.png" width="500" alt="Live picture of the display in Home Assistant"><br>
+  <sub>What is on the display right now, as an image entity.</sub>
+</p>
 
-## Klap, fluepdot, Flipdot
+## What you can do with it
 
-Three names turn up here:
+- Show text, icons, bars, and whole drawings, from a dashboard or an automation.
+- Use the display for what it was built for: line number, destination, and stop.
+- Rotate pages while nothing else is on, such as the date, the weather, or the next trash pickup.
+- Let an alarm replace everything else, and keep the display quiet at night.
+- Let water run across it.
 
-- **Klap** is Danish for *flap*. It is the name of this project, and of [a small web app](https://github.com/bryggers/klap)
-  I use to put messages and drawings on the display from my phone. The app writes through this
-  integration, but the integration works without it.
-- **fluepdot** is the firmware on the display's controller board. This integration talks to it, so
-  its domain is `fluepdot` and all its actions start with `fluepdot.`.
-- **Flipdot (fluepdot)** is what the integration is called inside Home Assistant.
+## Requirements
 
-> [!NOTE]
-> Until December 2026 this repository was called `Subnet-Zero/fluepdot-ha`. If you installed it from
-> there, you don't have to do anything: the old address redirects here, updates keep coming, and
-> entities, actions and settings stay as they are.
+- Home Assistant 2024.6 or newer. The Marketplace came with 2026.11, for older versions install by hand.
+- A flip-dot display with the controller [fluepboard](https://fluepdot.readthedocs.io/) and the original [fluepdot firmware](https://github.com/Fluepke/fluepdot).
+- A connection to it over HTTP. The firmware has no authentication, so keep the display in a network you trust.
 
-## Before you read on: how this came to be
-
-This integration was written almost entirely by an AI (Claude, via Claude Code) for my own
-flip-dot display at home. I described what I wanted, reviewed the result, tested it against the
-real hardware, and pushed it. I'm not a Home Assistant integration developer, and I won't
-pretend otherwise.
-
-It works well for me — it runs every day against a real fluepboard, including the priority queue,
-quiet hours and the render pipeline. If it's useful to you too, great, help yourself. If you find a bug or it doesn't work with your setup,
-please [open an issue](https://github.com/bryggers/klap-homeassistant/issues) — I'll look at it when
-I can, but there's no support contract behind this, and pull requests are very welcome if you'd
-rather fix it yourself.
-
-## What you need
-
-- A **fluepdot** flip-dot display: the [fluepboard](https://fluepdot.readthedocs.io/) controller
-  (ESP32-based) driving one or more flip-dot panels, running the stock
-  [fluepdot firmware](https://github.com/Fluepke/fluepdot). This integration talks to the
-  firmware's built-in HTTP API — it does not replace or modify the firmware.
-- The board reachable over HTTP from your Home Assistant instance (same LAN/VLAN). The firmware
-  has **no authentication**, so keep it on a network segment you trust.
-- Home Assistant **2024.6** or newer. Developed and tested against 2026.12.
-
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-This integration isn't in the community catalog, so you add it by its address.
-
-### With the Marketplace (Home Assistant 2026.11 or newer)
+### With the Marketplace
 
 [![Open this integration in the Marketplace of your Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bryggers&repository=klap-homeassistant&category=integration)
 
 Or without the button:
 
-1. Go to **Settings → Marketplace** and select **Add from link**.
-2. Enter `https://github.com/bryggers/klap-homeassistant` and select **Add**. The Marketplace asks
-   you to connect GitHub first if you haven't done that yet.
+1. Go to **Settings > Marketplace** and select **Add from link**.
+2. Enter `https://github.com/bryggers/klap-homeassistant` and select **Add**. The Marketplace asks you to connect GitHub first if you haven't done that yet.
 3. Open **Flipdot (fluepdot)** in the list and install it.
 
-### By hand (any version)
+### By hand
 
-Copy `custom_components/fluepdot` into the folder `custom_components` of your Home Assistant configuration, then restart Home Assistant.
+Copy `custom_components/fluepdot` into the folder `custom_components` of your Home Assistant configuration, and restart Home Assistant.
 
+<!-- ha-marketplace:exclude-end -->
 ## Setup
 
-**Settings → Devices & Services → Add Integration → "Flipdot"**, then enter the board's host or
-IP address (e.g. `192.168.1.50`). Home Assistant confirms the connection by reading the current
-framebuffer, which also tells it the display's actual size — nothing to configure by hand.
+Go to **Settings > Devices & services > Add integration**, and select **Flipdot (fluepdot)**. Enter the address of the display, for example `192.168.1.50`. Home Assistant reads its size on its own.
 
-## What you get
+| Option | Default | |
+|---|---|---|
+| Polling interval | 30 seconds | How often Home Assistant reads what is on the display, for the preview and to notice when something else writes to it |
+| Rotation interval | 60 seconds | Time per page, unless the page has its own |
 
-One device, 26 entities:
+## Entities
 
-| Entity | What it does |
+Everything belongs to one device.
+
+| Entity | |
 |---|---|
-| `image.flipdot_preview` | Live PNG snapshot of whatever is currently on the board |
-| `text.flipdot_message` | Free-text field — whatever you type gets shown |
-| `select.flipdot_mode` | `rotation` · `date` · `manual` · `off` |
-| `select.flipdot_fluid_simulation` / `button.flipdot_play_fluid_simulation` | Pick a water simulation — picking one plays it right away; the button plays it again |
-| `select.flipdot_font` / `select.flipdot_alignment` | Default font and text alignment |
-| `switch.flipdot_display` | Display on/off (off = blank, and stops writing anything) |
-| `switch.flipdot_quiet_hours` | Enable/disable the quiet-hours gate |
-| `time.flipdot_quiet_hours_start` / `time.flipdot_quiet_hours_end` | Quiet hours as entities — editable from the dashboard or an automation |
-| `switch.flipdot_differential_rendering` | Toggle the firmware's differential draw mode |
-| `number.flipdot_rotation_interval` / `number.flipdot_set_delay` | Seconds per rotation page · per-column drive timing |
-| `sensor.flipdot_content` | What's showing right now, with source, priority, expiry and counters as attributes |
-| `sensor.flipdot_pixels_on` / `sensor.flipdot_page` | Diagnostics |
-| `binary_sensor.flipdot_online` / `binary_sensor.flipdot_foreign_content` / `binary_sensor.flipdot_quiet_hours` | Connectivity · someone else wrote to the board · quiet hours active |
-| `button.flipdot_clear` / `button.flipdot_date` / `button.flipdot_test_pattern` / `button.flipdot_invert` / `button.flipdot_exercise_pixels` | One-shot actions, including a pixel-exercise routine against stuck dots |
-| `notify.flipdot_notification` | The board as a regular notification target (`notify.send_message`) |
+| Image **Preview** | What is on the display right now |
+| Text **Message** | Whatever you enter is shown |
+| Notify **Notification** | The display as a target for `notify.send_message` |
+| Select **Mode** | `rotation`, `date`, `manual`, or `off` |
+| Selects **Font**, **Alignment** | Defaults for text |
+| Select **Fluid simulation**, button **Play fluid simulation** | Selecting one plays it, the button plays it again |
+| Switch **Display** | Off means blank, and nothing is written anymore |
+| Switch **Quiet hours**, times **Quiet hours start** and **Quiet hours end** | On by default, from 22:00 to 6:30 |
+| Switch **Differential rendering** | Only flips the dots that change |
+| Numbers **Rotation interval**, **Set delay** | Time per page, and drive timing per column |
+| Sensor **Content** | What is on, with source, priority, end, and counters as attributes |
+| Sensors **Page**, **Pixels on** | |
+| Binary sensors **Online**, **Quiet hours** | |
+| Binary sensor **Foreign content** | On if something else has written to the display |
+| Buttons **Clear**, **Date**, **Test pattern**, **Invert**, **Exercise pixels** | The last one is against stuck dots |
 
-Home Assistant builds the entity IDs from the names in its own language. On a German system
-`sensor.flipdot_content` is called `sensor.flipdot_inhalt`, for example.
+## Actions
 
-### Actions
+| Action | |
+|---|---|
+| `fluepdot.send_text` | Show text, optionally with `icon`, `font`, and `align` |
+| `fluepdot.send_lines` | Show up to three lines |
+| `fluepdot.marquee` | Scroll text. You can hear that |
+| `fluepdot.destination_sign` | Line number, destination, and stop, see below |
+| `fluepdot.draw` | Write a whole picture: 16 lines, `X` for a dot, a space for none |
+| `fluepdot.draw_bar` | Show a progress bar, optionally with a label |
+| `fluepdot.set_pixel`, `fluepdot.clear_pixel` | Flip a single dot |
+| `fluepdot.clear` | Turn all dots off |
+| `fluepdot.effect` | Play a short animation: `wipe`, `dissolve`, `matrix`, `blink`, `snow`, or `invert` |
+| `fluepdot.fluid` | Let water run across the display, see below |
+| `fluepdot.show_page`, `fluepdot.reload_pages` | Show a page right away, or read the file with the pages again |
+| `fluepdot.extract_fonts` | Measure the fonts of the firmware, so Home Assistant can set text in them. Clatters for several minutes |
+| `fluepdot.set_rendering_timings` | Set the drive timings. Values that are too short leave dots stuck |
 
-`fluepdot.send_text` · `send_lines` · `marquee` · `destination_sign` · `draw` · `draw_bar` ·
-`set_pixel` · `clear_pixel` · `clear` · `effect` (wipe / dissolve / matrix / blink / snow /
-invert) · `fluid` · `show_page` · `reload_pages` · `extract_fonts` · `set_rendering_timings` — all with UI
-selectors, so they're usable straight from the Developer Tools → Actions tab without writing YAML.
+Most of them take a `duration` in seconds and a `priority`. With more than one display, an action goes to all of them, unless you set `device_id`.
 
-Two render paths, picked automatically or explicitly via `mode`:
-
-- **`device`** — the board renders its own built-in fonts, exactly like calling its HTTP API
-  directly. Fast, matches the firmware's native look.
-- **`compose`** — Home Assistant builds the full 115×16 (or whatever your panel size is) frame
-  in Python and sends it in one shot. This is what makes centering, multi-line text, icons, bars
-  and word wrap possible — the firmware's own renderer can't do any of that.
-
-Anything with `align` other than left automatically upgrades to `compose`, since the firmware
-has no concept of alignment on its own.
+Text is drawn in one of two ways, which you can choose with `mode`. With `device`, the display renders its own fonts. With `compose`, Home Assistant builds the whole picture, which is what makes centering, icons, several lines, and word wrap possible. Anything that is not aligned to the left uses `compose` on its own.
 
 ### Destination signs
-
-`fluepdot.destination_sign` makes the board do the one job these panels were built for: the
-line number in a box on the left, the destination beside it, and the stop it runs via smaller
-underneath.
 
 ```yaml
 action: fluepdot.destination_sign
@@ -149,156 +111,105 @@ data:
   duration: 60
 ```
 
-`box` picks the style — `outline` (default, a frame around the number), `filled` (the number
-punched out of a solid block) or `none`. The via line uses `builtin3x5`, a 3×5 bitmap font that
-ships with the integration so the second line is legible on a 16-row panel without running
-`extract_fonts` first; it is capitals-only, because five rows leave no room for descenders.
-A destination too wide for the remaining space drops to the small font and is truncated after
-that — or set `scroll: true` to let destination and via run through while the box stays put,
-the way a real vehicle does it.
+The number sits in a box on the left, which is an `outline`, `filled`, or `none`. The stop is set in capitals of 3 × 5 dots, because a display with 16 rows has no room for more. If the destination is too wide, it gets a smaller font and is then cut off. With `scroll: true`, it runs through instead, while the box stays.
 
-`scripts/preview_sign.py` renders the same layouts without Home Assistant and prints them as
-ASCII you can paste straight into `fluepdot.draw`, which is handy for checking a change against
-the real board before deploying it.
+### Water
 
-### Fluid simulations
-
-`fluepdot.fluid` (or the `select.flipdot_fluid_simulation` dropdown) pours water across the
-board. Each simulation is a small story that ends with an empty board again:
-
-<div align="center">
-  <img src="docs/fluid.gif" alt="Dam break simulation on a 115x16 flip-dot board" width="575">
-</div>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bryggers/klap-homeassistant/main/docs/fluid.gif" width="575" alt="A dam breaks on a display with 115 by 16 dots">
+</p>
 
 | Simulation | What happens |
 |---|---|
-| `pour` | Someone tips a jug in — a wobbly stream, splashes, the level rises, then the floor opens |
-| `wave` | Waves roll in, steepen into breakers, slam into the walls and throw spray |
-| `rain` | Rain falls into a puddle: a few drops, a shower, then it eases off |
-| `dam_break` | A column of water behind a dam — the dam goes, a tongue of water shoots across and bounces back |
-| `slosh` | A glass of water tipped back and forth until it sloshes over the rim |
-| `drain` | A full tub, someone pulls the plug — a funnel forms around the drain |
-| `fountain` | A pulsing fountain in a basin; the water goes round in circles |
-| `ripple` | Top view of a pond: drops fall in and the rings overlap |
-| `surprise` | One of the above, picked at random |
+| `pour` | Someone tips in a jug, the level rises, then the floor opens |
+| `wave` | Waves roll in, break, and slam into the walls |
+| `rain` | A few drops, a shower, then it eases off |
+| `dam_break` | A dam goes, and the water shoots across and bounces back |
+| `slosh` | A glass is tipped back and forth until it sloshes over |
+| `drain` | A full tub, and someone pulls the plug |
+| `fountain` | A pulsing fountain in a basin |
+| `ripple` | A pond from above, with drops falling in |
+| `surprise` | One of them at random |
 
 ```yaml
 action: fluepdot.fluid
 data:
   simulation: dam_break
-  duration: 30   # the whole story always plays; shorter = faster
-  delay: 0.2     # seconds per frame
-  text: HALLO    # optional
+  duration: 30   # the whole story always plays, shorter is faster
+  text: HALLO    # optional, stays readable and is left standing
 ```
 
-`text` stays readable inside the water (inverted) and is left standing at the end; with `drain`
-the letters are solid, so water gets caught in them. `seed` makes a run repeatable. The water is
-real physics, just coarse: the waves are the 1D shallow-water equations (which is why they
-steepen into breakers on their own), the drops are ballistic, and `drain` is a cellular
-automaton. Everything is computed in Python up front, in the executor, in well under a second.
+Each one ends with an empty display, or with just the text. It looks smoother with the switch **Differential rendering** on, because then only the dots that change are flipped.
 
-Flip dots are mechanical, so a frame every 0.2 s is about as fast as it gets; turning on
-`switch.flipdot_differential_rendering` makes the animation noticeably smoother because only
-the dots that change are flipped. `scripts/preview_fluid.py` plays all simulations as ASCII in
-the terminal and can write animated GIFs (`--gif out/`) — no Home Assistant required.
+## Pages
 
-### Rotation pages: `fluepdot_pages.yaml`
-
-On first start the integration writes `fluepdot_pages.yaml` into your Home Assistant config
-directory, with one active page (today's date) and a handful of disabled examples (clock,
-next trash pickup, weather, PV power with a bar, "laundry done"). Each page is a small block of
-Jinja templates:
+On its first start, the integration writes the file `fluepdot_pages.yaml` into your configuration folder. One page is on, the date. The others are examples to switch on: clock, trash pickup, weather, solar power with a bar, next bus, and laundry. Each page is a few templates:
 
 ```yaml
 pages:
-  - id: date
-    name: Date
-    enabled: true
-    duration: 60
-    mode: device
-    font: DejaVuSans12bw_bwfont
-    text: >
-      {{ now().strftime('%a, %d %B') }}
-
   - id: weather
     name: Weather
-    enabled: false
+    enabled: true
     duration: 30
     mode: compose
     align: center
     lines:
-      - "{{ state_attr('weather.home','temperature') | round(0) }}°"
+      - "{{ state_attr('weather.home', 'temperature') | round(0) }}°"
       - "{{ states('weather.home') }}"
-```
 
-A page can also be a destination sign, with the same three parts as the action:
-
-```yaml
   - id: bus
     name: Next bus
     enabled: false
-    duration: 30
     sign:
       line_number: "{{ states('sensor.bus_line') }}"
       destination: "{{ states('sensor.bus_destination') }}"
       via: "{{ states('sensor.bus_via') }}"
 ```
 
-Edit the file, then call `fluepdot.reload_pages` — no restart needed. A page can carry a Jinja
-`condition` (only shown when true), an `icon`, and a `bar` block for a progress bar.
+A page can also have an `icon`, a `bar`, and a `condition` for when to show it. After a change, call `fluepdot.reload_pages`.
 
-### Priority and quiet hours
+## Priorities and quiet hours
 
-Four levels — `background` (rotation) < `normal` < `high` < `alarm`. A message at a given
-priority can only be replaced by one of equal or higher priority; once its `duration` runs out,
-the display falls back to rotation on its own.
+There are four priorities: `background` for the pages, `normal`, `high`, and `alarm`. A message only gives way to one with the same or a higher priority. When its time is over, the pages come back.
 
-Quiet hours are **hard**: between `time.flipdot_quiet_hours_start` and `time.flipdot_quiet_hours_end`, nothing gets written
-at all — not even `alarm` priority — and suppressed messages are dropped rather than queued up
-for when quiet hours end. A flip-dot display is audible, and 6:30 AM is not the time to replay
-everything that happened overnight.
+During quiet hours nothing is written, not even an alarm, and nothing is made up for afterwards. You can hear a flip-dot display, and half past six in the morning is not the time to replay the night.
 
-## Known quirks (of the firmware, not this integration)
+## Known limitations
 
-- **`POST /pixel` doesn't actually flip a dot**, even though the firmware answers with HTTP 200
-  and `GET /pixel` reports the new value. `fluepdot.set_pixel` / `clear_pixel` work around this
-  by rewriting the whole framebuffer instead of poking a single coordinate.
-- There's **no authentication** and no endpoint to clear the whole display in one call — this
-  integration is the only thing that should be writing to the board if you want predictable
-  behavior. `binary_sensor.flipdot_foreign_content` flags it when something else writes anyway.
-- `fluepdot.extract_fonts` measures the firmware's built-in fonts by rendering every character
-  once and reading the frame back. It clatters for several minutes, so it never runs on its
-  own — only when you call it.
+- The firmware answers `POST /pixel` with success, but does not flip the dot. That is why `fluepdot.set_pixel` and `fluepdot.clear_pixel` write the whole picture.
+- The firmware lets everyone in the network write to the display. The binary sensor **Foreign content** notices that, but cannot prevent it.
+- A frame takes about 0.2 seconds. Flip dots are mechanical and do not get much faster.
 
-## Contributing
+For a bug report, download the diagnostics from the menu of the integration, and mention the version of the firmware.
 
-Issues and pull requests are welcome — for a bug report, the board's firmware version and
-whatever's in `sensor.flipdot_content`'s attributes at the time usually helps. This project doesn't
-come with a roadmap; it does what my own display needed.
+## Removal
+
+Delete the entry under **Settings > Devices & services > Flipdot (fluepdot)**. Then remove **Flipdot (fluepdot)** in the Marketplace, or delete the folder `custom_components/fluepdot`, and restart Home Assistant. The file `fluepdot_pages.yaml` stays in your configuration folder.
+
+## How this came to be
+
+I had this integration written almost entirely by an AI, Claude Code, for my own display at home. I described what I wanted, reviewed the result, and tested it on the real hardware, where it runs every day. If it does not work with yours, please [open an issue](https://github.com/bryggers/klap-homeassistant/issues). There is no support contract behind this, and pull requests are welcome.
+
+Until December 2026, this repository was called `Subnet-Zero/fluepdot-ha`. If you installed it from there, you don't have to do anything.
+
+## Development
+
+Two scripts draw in the terminal what the display would show, without Home Assistant:
+
+```shell
+python3 scripts/preview_sign.py --line 6 --destination "Bahnhof Altona"
+python3 scripts/preview_fluid.py --sim dam_break
+```
 
 ## Deutsch
 
-Diese Integration macht aus einer Flipdot-Tafel mit der Firmware [fluepdot](https://github.com/Fluepke/fluepdot)
-ein vollwertiges Gerät in Home Assistant, mit deutscher Oberfläche. Sie zeigt Text, Laufschrift,
-Zielanzeigen wie im Bus, Symbole, Balken und Wassersimulationen. Dazu gibt es ein Live-Bild der
-Tafel, Vorrang für wichtige Meldungen und eine Ruhezeit, in der nichts klappert.
+Diese Integration macht aus einer Flipdot-Tafel mit der Firmware [fluepdot](https://github.com/Fluepke/fluepdot) ein Gerät in Home Assistant, mit deutscher Oberfläche. Sie zeigt Text, Laufschrift, Zielanzeigen wie im Bus, Symbole, Balken und Wasser. Dazu kommen ein Live-Bild der Tafel, Vorrang für wichtige Meldungen und eine Ruhezeit, in der nichts klappert.
 
-**Installieren:** Unter **Einstellungen > Marketplace** auf **Über Link hinzufügen** tippen,
-`https://github.com/bryggers/klap-homeassistant` eintragen und **Flipdot (fluepdot)** installieren.
-Vor Home Assistant 2026.11 den Ordner `custom_components/fluepdot` von Hand nach `custom_components`
-kopieren und Home Assistant einmal neu starten.
+**Einrichten:** Unter **Einstellungen > Marketplace** auf **Über Link hinzufügen** tippen, `https://github.com/bryggers/klap-homeassistant` eintragen und **Flipdot (fluepdot)** installieren. Vor Home Assistant 2026.11 den Ordner `custom_components/fluepdot` von Hand nach `custom_components` kopieren und Home Assistant neu starten. Dann unter **Einstellungen > Geräte & Dienste** die Integration **Flipdot (fluepdot)** hinzufügen und die Adresse der Tafel eingeben. Sie kennt keine Anmeldung, gehört also in ein Netz, dem du vertraust.
 
-**Einrichten:** Unter **Einstellungen > Geräte & Dienste** die Integration **Flipdot** hinzufügen und
-die Adresse der Tafel eingeben. Die Größe liest Home Assistant selbst aus. Die Tafel kennt keine
-Anmeldung, sie gehört also in ein Netz, dem du vertraust.
+**Seiten:** Was die Tafel zeigt, wenn sonst nichts ansteht, steht in `fluepdot_pages.yaml`. An ist nur das Datum, Beispiele für Wetter, Abfuhr oder den nächsten Bus liegen bereit.
 
-**Namen:** *Klap* ist dänisch für Klappe. So heißen dieses Projekt und
-[eine kleine Web-App](https://github.com/bryggers/klap), mit der ich vom Handy aus auf die Tafel
-schreibe. Sie geht den Weg über diese Integration, die Integration braucht sie aber nicht. `fluepdot` heißt die Firmware der Tafel, deshalb
-beginnen alle Aktionen mit `fluepdot.`.
-
-**Umzug:** Bis Dezember 2026 hieß dieses Repository `Subnet-Zero/fluepdot-ha`. Wer es von dort
-installiert hat, muss nichts tun.
+**Namen:** *Klap* ist Dänisch und heißt Klappe. So heißt auch [die App](https://github.com/bryggers/klap), mit der man vom Handy aus auf die Tafel schreibt. Sie geht den Weg über diese Integration, die Integration braucht sie aber nicht. Die Aktionen heißen nach der Firmware `fluepdot.`
 
 ## License
 
